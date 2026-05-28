@@ -40,20 +40,27 @@ Requires Python 3.10+ and a running [OpenCode](https://opencode.ai) server (defa
 ```bash
 git clone https://github.com/YOUR_USERNAME/opencode-pulse
 cd opencode-pulse
-# That's it. No pip install needed — pure stdlib.
+pip install -e .
 ```
+
+`pip install -e .` registers the `opencode-pulse` command on your `PATH` so you can launch the dashboard from any directory. The install is editable — code changes take effect immediately, no reinstall needed. Zero runtime dependencies (pure stdlib); pip is only used to wire up the entry point.
+
+If you'd rather skip pip entirely, you can still run it as a module from the repo root — see the next section.
 
 ## Run
 
 ```bash
-# Make sure `opencode serve` is running, then:
-python3 -m opencode_pulse.cli
+# Make sure `opencode serve` is running, then (from any directory):
+opencode-pulse
 
 # Show emojis (some terminals/fonts may misalign):
-OPENCODE_PULSE_EMOJI=1 python3 -m opencode_pulse.cli
+OPENCODE_PULSE_EMOJI=1 opencode-pulse
 
 # Verify event translation without running the dashboard:
-python3 -m opencode_pulse.cli --dry-run -v
+opencode-pulse --dry-run -v
+
+# Or, without installing, from the repo root:
+python3 -m opencode_pulse.cli
 ```
 
 ## What it looks like
